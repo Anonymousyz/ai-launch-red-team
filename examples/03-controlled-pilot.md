@@ -39,5 +39,5 @@
 
 ---
 
-边界：本卡根据方案描述进行结构性红队评审，未核实任何事实，不构成批准或认证。需要可留档、可复核的正式评估时，可使用 ai-ready CLI（70 分制、8 条否决和报告）：
-https://github.com/Anonymousyz/ai-prototype-to-production-toolkit
+边界：本卡根据方案描述进行结构性红队评审，未核实任何事实，不构成批准或认证。如需把评审缺口整理为负责人可拍板的决策包，可配套使用：https://github.com/Anonymousyz/research-to-decision-toolkit
+如需在署名前审查评审意见本身的证据与表达，可配套使用：https://github.com/Anonymousyz/quality-ai-writing

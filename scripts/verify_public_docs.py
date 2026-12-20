@@ -19,6 +19,18 @@ def main() -> None:
     skill = require("SKILL.md")
     status = require("STATUS.md")
 
+    examples = [
+        "examples/01-refund-agent.md",
+        "examples/02-kb-assistant.md",
+        "examples/03-controlled-pilot.md",
+        "examples/04-investment-research-ai.md",
+        "examples/05-multi-agent-approval.md",
+    ]
+    for ex in examples:
+        ex_text = require(ex)
+        if "## 一票否决扫描" not in ex_text:
+            raise SystemExit(f"example missing veto scan table: {ex}")
+
     if "STATUS.md" not in chinese or "STATUS.md" not in english:
         raise SystemExit("both READMEs must link to STATUS.md")
     if "8" not in skill or "eight" not in english.lower():
@@ -26,7 +38,7 @@ def main() -> None:
     if "不替代什么" not in status:
         raise SystemExit("STATUS.md must state what the skill does not replace")
 
-    print("OK: public documentation surface is complete")
+    print(f"OK: public documentation surface is complete ({len(examples)} examples verified)")
 
 
 if __name__ == "__main__":
