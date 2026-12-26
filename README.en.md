@@ -1,14 +1,14 @@
 # AI Launch Red Team (`ai-launch-red-team`)
 
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-![Skill](https://img.shields.io/badge/type-agent%20skill-blue)
+![Version](https://img.shields.io/badge/version-v1.0.0-blue)
 ![Platforms](https://img.shields.io/badge/Cursor%20%C2%B7%20Codex%20%C2%B7%20Antigravity-supported-lightgrey)
 
 [中文说明](README.md)
 
 For project status, scope, feedback, and public-material boundaries, see [`STATUS.md`](STATUS.md).
 
-A zero-code Agent Skill for challenging an “our AI is ready to launch” proposal across enterprise apps, **financial research assistants**, regulated workflows, and **multi-agent approvals**. It runs **eight veto conditions** and **seven review dimensions**, returning a meeting-ready **launch veto card** that quotes the proposal verbatim for every finding.
+A public AI launch risk checklist and zero-code Agent Skill for challenging an “our AI is ready to launch” proposal across enterprise apps, **financial research assistants**, regulated workflows, and **multi-agent approvals**. It runs **eight veto conditions** and **seven review dimensions**, returning a meeting-ready **launch veto card** that quotes the proposal verbatim for every finding.
 
 It answers one question:
 
@@ -43,9 +43,20 @@ are postponed until next quarter.
 
 You receive a four-part veto card: an eight-row veto scan quoting the text verbatim, a seven-dimension check (`answered` / `vague` / `missing`), a risk-ordered list of review-meeting questions, and concrete remediation steps. See [examples/04-investment-research-ai.md](examples/04-investment-research-ai.md).
 
-## Review contract
+## Review contract & alignment with governance standards
 
-The eight veto conditions cover the recurring failure modes of high-stakes AI deployment: unauthorized data use, sensitive data sent to an unapproved model, high-risk decisions without human review, missing logs or audit traceability, no named error/rollback owner, unevaluable output quality, uncontrolled cost or missing circuit breakers, and a demo framed as production-ready. For agentic and regulated workflows, the skill explicitly probes **least-privilege accounts, confirmation gates for external/financial actions, citation traceability, and cross-border data rules**.
+For agentic and regulated workflows, the skill explicitly probes **least-privilege accounts, confirmation gates for external/financial actions, citation traceability, and cross-border data rules**. The table below maps each veto condition to related control themes in major governance frameworks (provided strictly as an orientation reference, not a certification or compliance determination):
+
+| Veto condition | `ISO/IEC 42001:2023` (`GB/T 45081—2024`) | `NIST AI RMF 1.0` / `OWASP LLM` | High-stakes financial & enterprise focus |
+| --- | --- | --- | --- |
+| **#1 Unauthorized data use** | Annex B.7 Data for AI systems | `MAP 2.3` / Data provenance | Licensing scope of external research/data and restricted-source lists |
+| **#2 Sensitive data in unapproved models** | Annex B.7 Data handling & third-party controls | `MANAGE 2.2` / `LLM02` Sensitive Info Disclosure | Data residency, internal-note isolation, and approved model endpoints |
+| **#3 High-risk decisions without human review** | Annex B.9 Human oversight | `GOVERN 3.2` / `LLM06` Excessive Agency | Mandatory human sign-off before payouts, external research distribution, or state changes |
+| **#4 Missing logs or audit traceability** | Annex B.6 Event logging & traceability | `MEASURE 2.8` / Reproducibility | Reconstructing model version, prompt, retrieved sources, parameters, and approver |
+| **#5 No error-handling or rollback owner** | Clause 8 Operational control & fallback | `MANAGE 2.4` / Deactivation & fallback | Named first-responder role, kill-switch procedure, manual fallback, and SLA |
+| **#6 Unevaluable output quality** | Annex B.6 Verification & validation | `MEASURE 1.1` & `2.5` | Adversarial evaluation sets covering conflicting numbers, stale docs, and permission boundaries |
+| **#7 Uncontrolled cost** | Operational resource monitoring | `MANAGE 4.1` / `LLM10` Unbounded Consumption | Per-run token/loop caps, budget alerts, and hard circuit breakers |
+| **#8 Demo framed as production-ready** | Pre-deployment readiness gate | `MAP 1.6` & `MEASURE 2.6` | Separating clean demo samples from noisy production concurrency, RBAC, and UAT gates |
 
 ## Five fictional examples
 
@@ -64,6 +75,7 @@ The eight veto conditions cover the recurring failure modes of high-stakes AI de
 
 | Next step | Companion repository |
 |---|---|
+| Look up evaluation harnesses, safety scanners, and governance references | [awesome-ai-production-readiness](https://github.com/Anonymousyz/awesome-ai-production-readiness) |
 | Package gaps and options into a decision-ready brief | [research-to-decision-toolkit](https://github.com/Anonymousyz/research-to-decision-toolkit) |
 | Audit claims, reasoning, and prose before sign-off | [quality-ai-writing](https://github.com/Anonymousyz/quality-ai-writing) |
 
@@ -73,4 +85,4 @@ The eight veto conditions cover the recurring failure modes of high-stakes AI de
 python scripts/verify_public_docs.py
 ```
 
-MIT. See [LICENSE](LICENSE). All examples are fictional; no real client, employer, or operational data.
+MIT. See [LICENSE](LICENSE) and [CHANGELOG.md](CHANGELOG.md). All examples are fictional; no real client, employer, or operational data.
